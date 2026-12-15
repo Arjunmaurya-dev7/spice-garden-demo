@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Spice Garden — a modern Indian restaurant serving fresh, flavourful food.">
+  <title>Spice Garden | Modern Indian Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#183d32;--green2:#244f40;--cream:#f7f3e9;--paper:#fffdf7;--gold:#d9a441;--ink:#1d2923;--muted:#68736c}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    .topbar{background:var(--green);color:#f8f2e5;text-align:center;padding:8px 16px;font-size:12px;letter-spacing:.08em}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,253,247,.96);backdrop-filter:blur(12px);border-bottom:1px solid #e9e2d4}
+    .nav{max-width:1160px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-family:'Playfair Display',serif;font-weight:800;font-size:25px;color:var(--green);line-height:1}
+    .brand span{display:block;font:600 9px 'DM Sans',sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#a77b2e;margin-top:6px}
+    .links{display:flex;gap:28px;align-items:center;font-size:13px;font-weight:600;color:#46554c}
+    .links a:hover{color:#a77b2e}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#1d2c24;padding:12px 19px;border-radius:3px;font-weight:700;font-size:13px;transition:.2s}
+    .nav-cta:hover,.btn:hover{transform:translateY(-2px);background:#e5b657}
+    .menu-toggle{display:none;background:none;border:0;font-size:25px;color:var(--green)}
+    .hero{min-height:610px;background:linear-gradient(90deg,rgba(13,35,28,.88),rgba(13,35,28,.55),rgba(13,35,28,.12)),url('https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1900&q=85') center/cover;display:flex;align-items:center;color:white}
+    .hero-inner{max-width:1160px;width:100%;margin:auto;padding:90px 24px}
+    .eyebrow{color:#edc66f;text-transform:uppercase;letter-spacing:.22em;font-size:11px;font-weight:700;margin-bottom:18px}
+    h1,h2,h3{font-family:'Playfair Display',serif}
+    h1{font-size:clamp(46px,7vw,78px);line-height:1.04;max-width:650px;margin-bottom:22px}
+    .hero p{max-width:480px;color:#f0eee6;font-size:16px;margin-bottom:30px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .btn-outline{border:1px solid rgba(255,255,255,.7);padding:11px 19px;border-radius:3px;font-size:13px;font-weight:700}
+    .btn-outline:hover{background:white;color:var(--green)}
+    .intro{max-width:1160px;margin:auto;padding:76px 24px;display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+    .intro-photo{height:390px;border-radius:3px;background:url('https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1100&q=85') center/cover;position:relative}
+    .photo-tag{position:absolute;bottom:20px;right:-18px;background:var(--gold);padding:16px 21px;font-family:'Playfair Display',serif;font-size:20px;color:#26372e}
+    .section-kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a77b2e;font-weight:700;margin-bottom:12px}
+    h2{font-size:clamp(34px,4vw,48px);line-height:1.12;color:var(--green);margin-bottom:18px}
+    .intro p,.section-copy{color:var(--muted);font-size:14px;max-width:520px}
+    .text-link{display:inline-block;margin-top:23px;color:var(--green);font-size:13px;font-weight:700;border-bottom:1px solid var(--gold);padding-bottom:5px}
+    .menu-section{background:var(--green);color:white;padding:78px 24px}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 38px}
+    .section-head h2{color:var(--paper)}
+    .section-head p{color:#c8d2ca;font-size:14px}
+    .menu-grid{max-width:1060px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .dish{background:#21483a;border:1px solid rgba(255,255,255,.1);padding:25px 22px;min-height:190px}
+    .dish-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+    .dish h3{font-size:22px;color:#fff9eb}
+    .price{color:#edc66f;font-weight:700;font-size:14px;white-space:nowrap}
+    .dish p{color:#c4d0c7;font-size:13px;margin-top:12px}
+    .badge{display:inline-block;margin-top:16px;color:#edc66f;border:1px solid #557564;padding:4px 8px;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+    .experience{max-width:1160px;margin:auto;padding:82px 24px;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .experience-img{height:420px;background:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1100&q=85') center/cover}
+    .features{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+    .feature{border-top:1px solid #d9d1c2;padding-top:13px}
+    .feature strong{display:block;color:var(--green);font-family:'Playfair Display',serif;font-size:18px}
+    .feature span{font-size:12px;color:var(--muted)}
+    .visit{background:#eee6d7;padding:70px 24px;text-align:center}
+    .visit h2{margin-bottom:12px}
+    .visit p{color:var(--muted);font-size:14px}
+    .visit .btn{margin-top:23px}
+    footer{background:#102d24;color:#e9eee8;padding:35px 24px}
+    .footer-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+    footer .brand{color:#fff8e9}
+    footer p{font-size:11px;color:#bdc9c0}
+    .disclaimer{max-width:1160px;margin:22px auto 0;padding-top:15px;border-top:1px solid #345146;color:#9eafa4;font-size:10px}
+    @media(max-width:760px){
+      .links{display:none;position:absolute;top:69px;left:0;right:0;background:var(--paper);padding:22px 24px;flex-direction:column;align-items:flex-start;border-bottom:1px solid #e9e2d4}
+      .links.open{display:flex}.nav-cta{display:none}.menu-toggle{display:block}
+      .hero{min-height:560px}.hero-inner{padding:75px 24px}
+      .intro,.experience{grid-template-columns:1fr;gap:35px;padding-top:58px;padding-bottom:58px}
+      .intro-photo{height:300px}.photo-tag{right:10px}
+      .menu-grid{grid-template-columns:1fr}
+      .experience-img{height:300px;grid-row:1}
+      .features{gap:14px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">FRESH INGREDIENTS · BOLD INDIAN FLAVOURS · MADE WITH HEART</div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#home">Spice Garden<span>Modern Indian Kitchen</span></a>
+      <div class="links" id="navLinks">
+        <a href="#home">Home</a><a href="#story">Our Story</a><a href="#menu">Menu</a><a href="#visit">Visit Us</a>
+      </div>
+      <a class="nav-cta" href="#visit">Plan Your Visit ↗</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="eyebrow">A little spice, a lot of soul</div>
+        <h1>Good food.<br>Great stories.</h1>
+        <p>Discover the warmth of Indian cooking, where familiar favourites meet fresh ideas and every meal feels like a celebration.</p>
+        <div class="hero-actions"><a class="btn" href="#menu">Explore Our Menu</a><a class="btn-outline" href="#story">Discover Our Story</a></div>
+      </div>
+    </section>
+
+    <section class="intro" id="story">
+      <div class="intro-photo"><div class="photo-tag">Made fresh, served with love.</div></div>
+      <div>
+        <div class="section-kicker">Welcome to Spice Garden</div>
+        <h2>Tradition on the plate.<br>A fresh take on flavour.</h2>
+        <p>We bring people together over comforting Indian classics, vibrant spices and ingredients chosen with care. From a relaxed lunch to a dinner worth remembering, there is always a place for you at our table.</p>
+        <a class="text-link" href="#menu">A taste of what we make →</a>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="section-head">
+        <div class="section-kicker">A few favourites</div>
+        <h2>From our kitchen</h2>
+        <p>A small preview of the flavours waiting for you. Ask our team about today's specials.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="dish"><div class="dish-top"><h3>Paneer Tikka</h3><span class="price">₹249</span></div><p>Char-grilled paneer, fragrant spices, mint chutney and a squeeze of lime.</p><span class="badge">Guest favourite</span></article>
+        <article class="dish"><div class="dish-top"><h3>Butter Masala</h3><span class="price">₹289</span></div><p>A rich, creamy tomato gravy with warming spices. Choose paneer or vegetables.</p><span class="badge">Comfort classic</span></article>
+        <article class="dish"><div class="dish-top"><h3>Garden Biryani</h3><span class="price">₹269</span></div><p>Fragrant basmati rice layered with seasonal vegetables and whole spices.</p><span class="badge">Chef's pick</span></article>
+        <article class="dish"><div class="dish-top"><h3>Dal Tadka</h3><span class="price">₹199</span></div><p>Slow-cooked lentils finished with a sizzling tempering of garlic and cumin.</p></article>
+        <article class="dish"><div class="dish-top"><h3>Garlic Naan</h3><span class="price">₹69</span></div><p>Soft, freshly baked naan brushed with garlic butter and herbs.</p></article>
+        <article class="dish"><div class="dish-top"><h3>Gulab Jamun</h3><span class="price">₹99</span></div><p>Warm, soft milk dumplings soaked in a delicate cardamom syrup.</p></article>
+      </div>
+    </section>
+
+    <section class="experience">
+      <div>
+        <div class="section-kicker">More than a meal</div>
+        <h2>Come as you are.<br>Leave with a story.</h2>
+        <p class="section-copy">Whether it's a quick catch-up, a family dinner or a small celebration, our welcoming space is made for good conversations and even better food.</p>
+        <div class="features">
+          <div class="feature"><strong>Fresh daily</strong><span>Thoughtful ingredients</span></div>
+          <div class="feature"><strong>Made to share</strong><span>Food brings us together</span></div>
+          <div class="feature"><strong>Warm service</strong><span>A friendly welcome</span></div>
+          <div class="feature"><strong>Big flavour</strong><span>Indian-inspired favourites</span></div>
+        </div>
+      </div>
+      <div class="experience-img" role="img" aria-label="Warm restaurant dining room"></div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="section-kicker">Your table is waiting</div>
+      <h2>Let's make it a delicious day.</h2>
+      <p>Planning a visit? Get in touch and our team will be happy to help.</p>
+      <a class="btn" href="https://wa.me/910000000000?text=Hello%20Spice%20Garden%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener">Message us on WhatsApp ↗</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <a class="brand" href="#home">Spice Garden<span>Modern Indian Kitchen</span></a>
+      <p>Demo restaurant website · Made by DigiGrow</p>
+      <p>© <span id="year"></span> Spice Garden</p>
+    </div>
+    <div class="disclaimer">Portfolio demo only. Restaurant details, menu, prices, images and contact number are sample content. Replace them with the real business details before using this site for a client.</div>
+  </footer>
+  <script>
+    const toggle=document.getElementById('menuToggle');
+    const links=document.getElementById('navLinks');
+    toggle.addEventListener('click',()=>links.classList.toggle('open'));
+    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
